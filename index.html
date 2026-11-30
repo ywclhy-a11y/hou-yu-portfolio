@@ -9,7 +9,8 @@
     else if (oldHash === '#works' || oldHash.startsWith('#project/') || oldHash.startsWith('#design/')) {
       location.replace('./works.html' + (oldHash === '#works' ? '#all-works' : oldHash));
     }
-  </script></head><body><canvas id="gl" aria-hidden="true"></canvas><nav class="site-nav" aria-label="主导航">
+  </script><style>@view-transition{navigation:none}</style>
+</head><body><canvas id="gl" aria-hidden="true"></canvas><nav class="site-nav" aria-label="主导航">
   <a class="brand" href="#hero">候宇<small>HOU YU</small></a>
   <div class="links">
     <a href="./about.html">关于我</a><a href="./about.html#contact">联系我</a><a href="./resume.pdf" download="候宇_AIGC动画设计师简历.pdf">下载简历</a>

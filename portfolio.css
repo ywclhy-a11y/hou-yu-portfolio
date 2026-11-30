@@ -335,7 +335,7 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
 .detail-shortcuts .back{margin-bottom:0}
 @media(prefers-reduced-motion:no-preference){
   .work-pane:not([hidden]),.detail:not([hidden]) > .band,#design-project[open]{
-    animation:work-arrive .32s cubic-bezier(.2,.72,.24,1) both;
+    animation:work-arrive .48s cubic-bezier(.2,.72,.24,1) both;
   }
   @keyframes work-arrive{
     from{opacity:0;transform:translateY(12px)}
@@ -346,9 +346,9 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
 .work-tail{display:flex;justify-content:flex-end;margin-top:clamp(20px,4vw,44px)}
 #design-project > .work-tail{margin:24px 0;padding-inline:clamp(16px,3vw,36px)}
 @media(prefers-reduced-motion:no-preference){
-  .works-page .cover-stage{animation:portfolio-reveal .72s cubic-bezier(.2,.72,.24,1) both}
+  .works-page .cover-stage{animation:portfolio-reveal .85s cubic-bezier(.18,.74,.27,1) both}
   @keyframes portfolio-reveal{
-    from{opacity:0;clip-path:inset(0 0 15% 0)}
+    from{opacity:0;clip-path:inset(0 0 42% 0)}
     to{opacity:1;clip-path:inset(0)}
   }
 }
@@ -357,3 +357,27 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
 #work-grid [data-orientation="portrait"] .screening-card{border-radius:12px;overflow:hidden}
 #work-grid [data-orientation="portrait"] .video-cover{aspect-ratio:3/4}
 #work-grid [data-orientation="portrait"] .video-cover img{object-fit:cover;object-position:center}
+
+
+.works-page{--works-nav-height:48px}
+.works-page .site-nav{height:var(--works-nav-height)}
+.works-page .cover-links{flex-wrap:wrap;gap:.55rem clamp(.85rem,2vw,1.5rem)}
+.works-page .cover-links a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px}
+.works-page .work-switch{top:var(--works-nav-height)}
+.works-page #all-works{scroll-margin-top:calc(var(--works-nav-height) + 8px)}
+.works-page .work-card,.works-page .catalog-copy{min-width:0}
+.works-page .catalog-title{overflow-wrap:anywhere}
+@media(max-width:640px){
+  .works-page .cover-stage{min-height:82svh;padding-bottom:28px}
+  .works-page .cover-reel{inset:64px 12px 28% 12px;grid-template-columns:2fr 1fr;gap:4px}
+  .works-page .cover-type h1{font-size:clamp(44px,14vw,88px)}
+  .works-page .work-tail .work-jump{justify-content:center;width:100%}
+  .works-page #design-project{max-height:94dvh;width:calc(100% - 24px)}
+}
+@media(max-width:430px){
+  .works-page{--works-nav-height:76px}
+  .works-page .site-nav{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:7px}
+  .works-page .site-nav .links{justify-content:space-between;gap:5px}
+  .works-page .cover-reel{top:calc(var(--works-nav-height) + 12px)}
+  .works-page .detail .band{padding-top:calc(var(--works-nav-height) + 18px)}
+}
