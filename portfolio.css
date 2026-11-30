@@ -331,15 +331,27 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
 .work-switch button,.work-jump{min-height:44px;padding-inline:.75rem}
 .work-jump{display:inline-flex;align-items:center;gap:.45em;color:#b8f4e6;border:1px solid var(--line)}
 .work-jump:hover,.work-jump:focus-visible{border-color:currentColor}
-.design-project-bar{justify-content:space-between;align-items:center}
+.design-project-bar{justify-content:flex-end;align-items:center}
 .detail-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.25rem}
 .detail-shortcuts .back{margin-bottom:0}
 @media(prefers-reduced-motion:no-preference){
-  .works-page .cover-type,.work-pane:not([hidden]),.detail:not([hidden]) > .band,#design-project[open]{
+  .work-pane:not([hidden]),.detail:not([hidden]) > .band,#design-project[open]{
     animation:work-arrive .32s cubic-bezier(.2,.72,.24,1) both;
   }
   @keyframes work-arrive{
     from{opacity:0;transform:translateY(12px)}
     to{opacity:1;transform:translateY(0)}
+  }
+}
+
+.design-frame[data-full-poster]{aspect-ratio:auto}
+.design-frame[data-full-poster] img{height:auto}
+.work-tail{display:flex;justify-content:flex-end;margin-top:clamp(20px,4vw,44px)}
+#design-project > .work-tail{margin:24px 0;padding-inline:clamp(16px,3vw,36px)}
+@media(prefers-reduced-motion:no-preference){
+  .works-page .cover-stage{animation:portfolio-reveal .72s cubic-bezier(.2,.72,.24,1) both}
+  @keyframes portfolio-reveal{
+    from{opacity:0;clip-path:inset(0 0 15% 0)}
+    to{opacity:1;clip-path:inset(0)}
   }
 }

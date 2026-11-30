@@ -1,5 +1,5 @@
 import { groups, projects, designGroups, designCollections, designCategoryNotes, designFrameColors, designCropPositions,
-  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=work-navigation';
+  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=full-posters';
 import { createImageViewer, closeOnBackdrop } from './image-viewer.mjs';
 
 const byId = id => document.getElementById(id);
@@ -160,13 +160,15 @@ function designStream(collection) {
     const high = collectionImage(collection,number,'full');
     const low = collectionImage(collection,number,'cover');
     const cropPosition = designCropPositions[collection.folder]?.[number - 1];
-    const appearance = cropPosition === undefined
+    // Preserve typography on these posters by showing the complete original artwork.
+    const fullPoster = collection.folder === 'ip' && [4,13,15].includes(number);
+    const appearance = fullPoster ? ' data-full-poster' : cropPosition === undefined
       ? ' style="--frame-color:' + designFrameColors[collection.folder][number - 1] + '"'
       : ' data-crop style="--crop-position:' + cropPosition + '%"';
     const label = escape(collection.title + ' · 第 ' + (index + 1) + ' 张');
     return '<figure><button type="button" class="design-frame" data-source="' + high +
       '" data-label="' + label + '" aria-haspopup="dialog" aria-label="放大查看 ' + label +
-      '"' + appearance + '><img loading="lazy" decoding="async" src="' + low +
+      '"' + appearance + '><img loading="lazy" decoding="async" src="' + (fullPoster ? high : low) +
       '" alt=""></button></figure>';
   }).join('');
   return '<section class="design-story" data-design="' + collection.id + '"><header>' +
@@ -361,7 +363,7 @@ function renderDetail(project, initialEpisode) {
   const highlight = projectHighlights[project.id] || project.description;
   const credit = projectCredits[project.id];
   detail.innerHTML = '<div class="band"><div class="detail-shortcuts"><a class="back text-link" href="' + worksLink + '">返回视频作品</a>' +
-    '<a class="work-jump" href="./works.html?type=design#all-works">直达设计作品 <span aria-hidden="true">↗</span></a></div>' +
+    '</div>' +
     '<p class="kicker">' + workType(project) + '</p><h2 class="project-title" tabindex="-1">' + escape(project.title) +
     '</h2><p class="description">' + escape(subtitle(project)) + '</p>' +
     '<section class="player" aria-label="成片"></section>' +
@@ -379,7 +381,7 @@ function renderDetail(project, initialEpisode) {
     (highlight && highlight !== project.description ? '<section class="project-focus"><h3>作品看点</h3><p>' +
       escape(highlight) + '</p></section>' : '') + '<div class="episode-assets"></div>' +
     '<div class="detail-nav"><a class="text-link" href="' + worksLink + '">返回作品</a><a class="text-link" href="' + projectLink(next) +
-    '">下一个项目 · ' + escape(next.title) + '</a></div></div>';
+    '">下一个项目 · ' + escape(next.title) + '</a></div><div class="work-tail"><a class="work-jump" href="./works.html?type=design#all-works">直达设计作品 <span aria-hidden="true">↗</span></a></div></div>';
   detail.querySelector('.episodes')?.addEventListener('click', event => {
     const button = event.target.closest('[data-episode]');
     if (!button || button.getAttribute('aria-pressed') === 'true') return;
