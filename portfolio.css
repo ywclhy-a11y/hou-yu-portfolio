@@ -326,3 +326,20 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
   @view-transition{navigation:auto}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 }
+
+.work-switch{position:sticky;top:48px;z-index:3;background:#091618}
+.work-switch button,.work-jump{min-height:44px;padding-inline:.75rem}
+.work-jump{display:inline-flex;align-items:center;gap:.45em;color:#b8f4e6;border:1px solid var(--line)}
+.work-jump:hover,.work-jump:focus-visible{border-color:currentColor}
+.design-project-bar{justify-content:space-between;align-items:center}
+.detail-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.25rem}
+.detail-shortcuts .back{margin-bottom:0}
+@media(prefers-reduced-motion:no-preference){
+  .works-page .cover-type,.work-pane:not([hidden]),.detail:not([hidden]) > .band,#design-project[open]{
+    animation:work-arrive .32s cubic-bezier(.2,.72,.24,1) both;
+  }
+  @keyframes work-arrive{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}

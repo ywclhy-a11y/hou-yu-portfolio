@@ -97,9 +97,9 @@ export const projects = entries.map(([id, group, title, folder, assets, videos, 
 
 export const designGroups = ["品牌与营销视觉","电商与产品视觉","IP与概念设计","文字设计"];
 export const designCollections = [
-  {id:'lemon', legacyId:'amantou', group:0, folder:'brand', title:'檬冻 · 品牌设计', cover:13, count:20, excluded:[6], summary:'品牌标志、色彩与字形规范、包装与物料应用'},
+  {id:'lemon', legacyId:'amantou', group:0, folder:'brand', title:'檬冻 · 品牌设计', cover:13, count:20, excluded:[1,2,6], summary:'品牌标志、色彩与字形规范、包装与物料应用'},
   {id:'uomipet', legacyId:'dolcesole', group:1, folder:'commerce', title:'又宠 · 电商设计', cover:24, count:24, excluded:[2], summary:'中英文字标、猫狗视觉元素与两款产品的电商海报'},
-  {id:'yangfugui', group:2, folder:'ip', title:'富贵小羊 · 羊年 IP', cover:16, count:23, summary:'角色设定、三视图、节日海报、线下场景与周边展示'},
+  {id:'yangfugui', group:2, folder:'ip', title:'富贵小羊 · 羊年 IP', cover:16, count:23, excluded:[3], summary:'角色设定、三视图、节日海报、线下场景与周边展示'},
   {id:'type-design', group:3, folder:'type', title:'字形设计合集', cover:13, count:16, summary:'字形结构、笔画变形、字标和标题字实验'}
 ].map(({count, excluded = [], ...collection}) => {
   const images = Array.from({length:count}, (_, index) => index + 1).filter(number => !excluded.includes(number));

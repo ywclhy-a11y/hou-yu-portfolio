@@ -1,5 +1,5 @@
 import { groups, projects, designGroups, designCollections, designCategoryNotes, designFrameColors, designCropPositions,
-  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=framing-2026';
+  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=work-navigation';
 import { createImageViewer, closeOnBackdrop } from './image-viewer.mjs';
 
 const byId = id => document.getElementById(id);
@@ -360,7 +360,8 @@ function renderDetail(project, initialEpisode) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const highlight = projectHighlights[project.id] || project.description;
   const credit = projectCredits[project.id];
-  detail.innerHTML = '<div class="band"><a class="back text-link" href="' + worksLink + '">返回作品</a>' +
+  detail.innerHTML = '<div class="band"><div class="detail-shortcuts"><a class="back text-link" href="' + worksLink + '">返回视频作品</a>' +
+    '<a class="work-jump" href="./works.html?type=design#all-works">直达设计作品 <span aria-hidden="true">↗</span></a></div>' +
     '<p class="kicker">' + workType(project) + '</p><h2 class="project-title" tabindex="-1">' + escape(project.title) +
     '</h2><p class="description">' + escape(subtitle(project)) + '</p>' +
     '<section class="player" aria-label="成片"></section>' +
@@ -430,6 +431,7 @@ function route() {
     window.scrollTo(0,0);
     detail.querySelector('h2').focus({preventScroll:true});
   } else {
+    if (type === 'all-works') showKind(kindFromUrl());
     document.title = originalTitle;
     detail.replaceChildren();
     if (wasDetail) {
@@ -440,6 +442,15 @@ function route() {
   }
 }
 document.addEventListener('click', event => {
+  const jump = event.target.closest('.work-jump');
+  if (jump && !event.defaultPrevented && !event.button && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    history.pushState(null,'',jump.href);
+    route();
+    library.scrollIntoView();
+    library.querySelector('h2').focus({preventScroll:true});
+    return;
+  }
   const card = event.target.closest('.work-card');
   if (card) lastCard = card;
 });
