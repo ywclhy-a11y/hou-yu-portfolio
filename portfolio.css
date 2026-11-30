@@ -352,3 +352,8 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
     to{opacity:1;clip-path:inset(0)}
   }
 }
+
+/* Portrait posters use a consistent 3:4 crop in the catalogue. */
+#work-grid [data-orientation="portrait"] .screening-card{border-radius:12px;overflow:hidden}
+#work-grid [data-orientation="portrait"] .video-cover{aspect-ratio:3/4}
+#work-grid [data-orientation="portrait"] .video-cover img{object-fit:cover;object-position:center}
