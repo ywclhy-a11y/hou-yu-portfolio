@@ -1,5 +1,5 @@
-import { groups, projects, designGroups, designCollections, designCategoryNotes, designFrameColors, designCropPositions,
-  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=full-posters';
+import { groups, projects, designGroups, designCollections, designCategoryNotes, designImageSizes,
+  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=complete-artwork';
 import { createImageViewer, closeOnBackdrop } from './image-viewer.mjs';
 
 const byId = id => document.getElementById(id);
@@ -140,7 +140,7 @@ byId('design-grid').addEventListener('click', event => {
 });
 
 const collectionImage = (entry, number, size) =>
-  './design-gallery/' + entry.folder + '-' + number + '-' + size + '.webp?v=design-screenshots';
+  './design-gallery/' + entry.folder + '-' + number + '-' + size + '.webp?v=complete-artwork';
 
 const designPoster = collection => './covers/filmdesign' + collection.folder + '.jpg?v=design-screenshots';
 
@@ -159,17 +159,12 @@ function designStream(collection) {
   const images = collection.images.map((number, index) => {
     const high = collectionImage(collection,number,'full');
     const low = collectionImage(collection,number,'cover');
-    const cropPosition = designCropPositions[collection.folder]?.[number - 1];
-    // Preserve typography on these posters by showing the complete original artwork.
-    const fullPoster = collection.folder === 'ip' && [4,13,15].includes(number);
-    const appearance = fullPoster ? ' data-full-poster' : cropPosition === undefined
-      ? ' style="--frame-color:' + designFrameColors[collection.folder][number - 1] + '"'
-      : ' data-crop style="--crop-position:' + cropPosition + '%"';
+    const [width,height] = designImageSizes[collection.folder][number - 1];
     const label = escape(collection.title + ' · 第 ' + (index + 1) + ' 张');
     return '<figure><button type="button" class="design-frame" data-source="' + high +
       '" data-label="' + label + '" aria-haspopup="dialog" aria-label="放大查看 ' + label +
-      '"' + appearance + '><img loading="lazy" decoding="async" src="' + (fullPoster ? high : low) +
-      '" alt=""></button></figure>';
+      '"><img loading="lazy" decoding="async" src="' + low +
+      '" width="' + width + '" height="' + height + '" alt=""></button></figure>';
   }).join('');
   return '<section class="design-story" data-design="' + collection.id + '"><header>' +
     '<p class="kicker">' + escape(designGroups[collection.group]) + ' / ' + collection.count + ' 张</p>' +
