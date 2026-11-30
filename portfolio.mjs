@@ -22,7 +22,7 @@ function episodeCover(project, index) {
   const assets = catalog[project.id]?.episodes[index];
   const file = assets?.poster || assets?.frame;
   const {width,height} = assets?.videoInfo || {};
-  const version = height > width ? 'portrait-teal-2026' : 'series';
+  const version = height > width ? 'portrait-natural' : 'series';
   return file ? './covers/' + file + '?v=' + version : project.frames[0] ? media(project.frames[0]) : '';
 }
 const workType = project => project.format ? groups[project.group] + ' · ' + project.format : groups[project.group];
