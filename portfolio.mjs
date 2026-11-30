@@ -1,5 +1,5 @@
 import { groups, projects, designGroups, designCollections, designCategoryNotes, designImageSizes,
-  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=clean-edges';
+  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=flower-fan';
 import { createImageViewer, closeOnBackdrop } from './image-viewer.mjs';
 
 const byId = id => document.getElementById(id);
