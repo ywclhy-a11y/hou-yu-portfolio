@@ -1,5 +1,5 @@
 import { groups, projects, designGroups, designCollections, designCategoryNotes, designImageSizes,
-  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=complete-artwork';
+  projectHighlights, projectCredits, conicsBreakdown, teaBreakdown } from './works.mjs?v=clean-edges';
 import { createImageViewer, closeOnBackdrop } from './image-viewer.mjs';
 
 const byId = id => document.getElementById(id);
@@ -140,7 +140,7 @@ byId('design-grid').addEventListener('click', event => {
 });
 
 const collectionImage = (entry, number, size) =>
-  './design-gallery/' + entry.folder + '-' + number + '-' + size + '.webp?v=complete-artwork';
+  './design-gallery/' + entry.folder + '-' + number + '-' + size + '.webp?v=clean-edges';
 
 const designPoster = collection => './covers/filmdesign' + collection.folder + '.jpg?v=design-screenshots';
 
