@@ -390,3 +390,10 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
 .experience-records .profile-record{grid-template-columns:minmax(0,1fr);gap:8px}
 .profile-bio.band{padding-block:clamp(28px,5vw,58px)}
 @media(max-width:650px){.experience-layout{grid-template-columns:1fr}.profile-page .experience-layout .profile-photo{width:min(100%,280px)}}
+
+.profile-page .experience-layout > .profile-photo{align-self:center;justify-self:center}
+.profile-page .profile-bio > .profile-bio-copy{width:76%;margin-inline:auto}
+@media(max-width:650px){
+  .profile-page .experience-layout > .profile-photo{justify-self:start}
+  .profile-page .profile-bio > .profile-bio-copy{width:100%}
+}
