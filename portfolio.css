@@ -382,11 +382,11 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
   .works-page .detail .band{padding-top:calc(var(--works-nav-height) + 18px)}
 }
 
-.profile-heading.band{padding-block:clamp(28px,5vw,64px) 12px}
-.profile-heading h1{margin:0;font-size:clamp(52px,8vw,104px);line-height:1.1}
-.profile-heading h1 span{font-size:clamp(15px,2vw,26px);letter-spacing:.1em;color:var(--mint)}
-.profile-heading + .profile-section{padding-top:20px}
-.experience-layout{display:grid;grid-template-columns:minmax(180px,27%) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,52px)}
-.experience-records .profile-record{grid-template-columns:minmax(0,1fr);gap:8px}
-.profile-bio.band{padding-block:clamp(28px,5vw,58px)}
-@media(max-width:650px){.experience-layout{grid-template-columns:1fr}.profile-page .experience-layout .profile-photo{width:min(100%,280px)}}
+.profile-page .profile-hero{grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(26px,5vw,78px);padding-block:clamp(22px,5vw,68px);align-items:center}
+.profile-page .profile-summary h1{font-size:clamp(48px,6vw,88px)}
+.profile-page .profile-summary .intro{max-width:55ch;font-size:clamp(15px,1.25vw,18px);line-height:1.75}
+.profile-experience h2{margin-bottom:clamp(18px,3vw,32px);font-size:clamp(32px,4vw,54px)}
+.profile-experience .profile-record{grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:clamp(16px,3vw,44px);padding-block:clamp(20px,3vw,36px)}
+.profile-experience .profile-record h3{margin-top:0}
+.profile-experience .profile-record ul{max-width:68ch}
+@media(max-width:730px){.profile-page .profile-hero,.profile-experience .profile-record{grid-template-columns:1fr}.profile-page .profile-hero .profile-photo{width:min(75%,270px)}.profile-summary{grid-row:1}}
