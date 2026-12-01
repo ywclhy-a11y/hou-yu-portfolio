@@ -381,3 +381,12 @@ html:has(#design-project[open]){overflow:hidden;scrollbar-gutter:stable}
   .works-page .cover-reel{top:calc(var(--works-nav-height) + 12px)}
   .works-page .detail .band{padding-top:calc(var(--works-nav-height) + 18px)}
 }
+
+.profile-heading.band{padding-block:clamp(28px,5vw,64px) 12px}
+.profile-heading h1{margin:0;font-size:clamp(52px,8vw,104px);line-height:1.1}
+.profile-heading h1 span{font-size:clamp(15px,2vw,26px);letter-spacing:.1em;color:var(--mint)}
+.profile-heading + .profile-section{padding-top:20px}
+.experience-layout{display:grid;grid-template-columns:minmax(180px,27%) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,52px)}
+.experience-records .profile-record{grid-template-columns:minmax(0,1fr);gap:8px}
+.profile-bio.band{padding-block:clamp(28px,5vw,58px)}
+@media(max-width:650px){.experience-layout{grid-template-columns:1fr}.profile-page .experience-layout .profile-photo{width:min(100%,280px)}}
